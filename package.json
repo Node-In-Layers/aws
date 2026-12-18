@@ -1,7 +1,7 @@
 {
   "name": "@node-in-layers/aws",
   "type": "module",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A Node In Layers Package for handling AWS.",
   "main": "index.js",
   "scripts": {
@@ -50,12 +50,12 @@
   "author": "Mike Cornwell",
   "license": "GPLV3",
   "overrides": {
-    "fast-xml-parser": ">=5.3.6",
+    "fast-xml-parser": ">=5.12.1",
     "external-editor": {
       "tmp": ">=0.2.4"
     },
     "commitizen": {
-      "lodash": ">=4.17.23"
+      "lodash": ">=4.18.1"
     },
     "mocha": {
       "diff": ">=8.0.3"
@@ -112,8 +112,9 @@
     "@aws-sdk/client-sqs": "^3.992.0",
     "@aws-sdk/client-ssm": "^3.992.0",
     "@aws-sdk/lib-dynamodb": "^3.992.0",
-    "@node-in-layers/core": "^1.12.5",
-    "lodash": "^4.17.23",
-    "modern-async": "^2.0.4"
+    "@node-in-layers/core": "^1.20.1",
+    "lodash": "^4.18.1",
+    "modern-async": "^2.0.4",
+    "zod": "^4.6.7"
   }
 }

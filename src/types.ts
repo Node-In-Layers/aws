@@ -1,4 +1,4 @@
-import { Config } from '@node-in-layers/core'
+import { ConfigWith } from '@node-in-layers/core'
 
 export type Aws3 = Readonly<{
   ecs: Record<string, any> & {
@@ -77,7 +77,15 @@ export type Aws3PartialConfig = Readonly<{
   httpsAgent?: any
 }>
 
-export type Aws3Config = Config &
-  Readonly<{
-    [AwsNamespace.root]: Aws3PartialConfig
-  }>
+/**
+ * AWS root domain config slice. Compose with ConfigWith<[AwsConfig, ...]>.
+ */
+export type AwsConfig = Readonly<{
+  [AwsNamespace.root]: Aws3PartialConfig
+}>
+
+/**
+ * System config that includes the AWS root slice.
+ * Prefer ConfigWith<[AwsConfig]> for new code; this alias remains for consumers.
+ */
+export type Aws3Config = ConfigWith<[AwsConfig]>

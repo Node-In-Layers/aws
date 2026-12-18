@@ -9,9 +9,11 @@ import * as libDynamo from '@aws-sdk/lib-dynamodb'
 import * as ssm from '@aws-sdk/client-ssm'
 import * as secretsManager from '@aws-sdk/client-secrets-manager'
 import { memoizeValueSync } from '@node-in-layers/core/utils.js'
+import type { CommonContext, ConfigWith } from '@node-in-layers/core'
 import {
   Aws3,
   Aws3Config,
+  AwsConfig,
   AwsNamespace,
   AwsService,
   AwsServices,
@@ -82,8 +84,10 @@ const createAws3Client = memoizeValueSync((config: Aws3Config): Aws3 => {
   return aws3 as Aws3
 })
 
-const create = ({ config }): AwsServices => {
-  const aws3 = createAws3Client(config)
+const create = (
+  context: CommonContext<ConfigWith<[AwsConfig]>>
+): AwsServices => {
+  const aws3 = createAws3Client(context.config)
   return {
     aws3,
   }
