@@ -1,5 +1,8 @@
 # AWS - A Node In Layers Package for AWS services
 
+![Unit Tests](https://github.com/Node-In-Layers/aws/actions/workflows/ut.yml/badge.svg?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/Node-In-Layers/aws/badge.svg?branch=main)](https://coveralls.io/github/Node-In-Layers/aws?branch=main)
+
 This package has a number of apps that assist with using AWS.
 
 ## How to Install
